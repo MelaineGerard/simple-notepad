@@ -5,6 +5,9 @@
 ### Fixed
 - The document no longer jumps to the middle of the editor when it loses focus, for example when a dialog opens.
 
+### Internal
+- Reorganized the code into a hexagonal architecture: a pure Dart domain, use cases behind ports, plugin adapters and the Flutter interface. Saved settings and sessions keep their format. See the README.
+
 ### Dependency updates
 - `file_picker`: 13.3.0 → 13.6.3. “Save as” uses `pickDirectory()`, which replaces the deprecated `getDirectoryPath()`.
 - `yaru`: 11.0.0 → 12.0.0 and `printing`: 5.15.1 → 6.0.0. Both moved to the standalone `material_ui` package, so the app now imports it instead of the deprecated `package:flutter/material.dart`.
