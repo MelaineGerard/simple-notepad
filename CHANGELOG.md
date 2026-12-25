@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- The document no longer jumps to the middle of the editor when it loses focus, for example when a dialog opens.
+
+### Dependency updates
+- `file_picker`: 13.3.0 → 13.6.3. “Save as” uses `pickDirectory()`, which replaces the deprecated `getDirectoryPath()`.
+- `yaru`: 11.0.0 → 12.0.0 and `printing`: 5.15.1 → 6.0.0. Both moved to the standalone `material_ui` package, so the app now imports it instead of the deprecated `package:flutter/material.dart`.
+- `pdf`: 3.13.1 → 3.14.0.
+- `window_manager`: 0.5.1 → 0.5.2. Later releases are blocked by `yaru`, whose `yaru_window_manager` 0.1.3 requires `^0.5.1`.
+- Removed the `archive 4.4.0` override; the image dependency now resolves a compatible version by itself.
+- Building requires Flutter 3.50+ / Dart 3.14+.
+
 ## 0.3.0 — 2026-11-01
 
 ### Added

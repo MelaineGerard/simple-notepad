@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_notepad/service/file_service.dart';
 import 'package:simple_notepad/utils/config.dart';
 import 'package:simple_notepad/views/partials/editor_settings_dialog.dart';

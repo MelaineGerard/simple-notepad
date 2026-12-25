@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:simple_notepad/utils/config.dart';
@@ -6,6 +6,7 @@ import 'package:simple_notepad/utils/theme.dart';
 import 'package:simple_notepad/views/pages/home.dart';
 import 'package:simple_notepad/views/partials/editor_settings_dialog.dart';
 import 'package:simple_notepad/views/partials/editor_status_bar.dart';
+import 'package:yaru/yaru.dart';
 
 void main() {
   setUp(() {
@@ -97,6 +98,37 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     controller.dispose();
     restored.dispose();
+    applicationTheme.dispose();
+  });
+
+  testWidgets('document text starts at the top of the editor with the Yaru theme', (tester) async {
+    applicationTheme = ApplicationTheme();
+    await applicationTheme.ready;
+    final controller = TextEditingController(text: 'First line');
+    final focusNode = FocusNode();
+    await tester.pumpWidget(MaterialApp(
+      theme: yaruLight,
+      home: Scaffold(body: HomePage(
+        constraints: const BoxConstraints(maxHeight: 500),
+        textController: controller, focusNode: focusNode, autofocus: false,
+      )),
+    ));
+    Offset textOrigin() {
+      final editable = tester.state<EditableTextState>(find.byType(EditableText)).renderEditable;
+      return editable.localToGlobal(
+        editable.getLocalRectForCaret(const TextPosition(offset: 0)).topLeft);
+    }
+    final unfocused = textOrigin();
+    expect(unfocused.dy, lessThan(40));
+    focusNode.requestFocus();
+    await tester.pumpAndSettle();
+    expect(textOrigin(), unfocused, reason: 'focus changes must not move the document');
+    controller.clear();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Write something... ')).dy, lessThan(40), reason: 'hint');
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+    focusNode.dispose();
     applicationTheme.dispose();
   });
 
