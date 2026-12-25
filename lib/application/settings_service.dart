@@ -40,4 +40,7 @@ class SettingsService extends Observable {
 
   Future<void> changeRestoreSession(bool enabled) =>
       _change((settings) => settings.copyWith(restoreSession: enabled));
+
+  Future<void> changeConfirmOnQuit(bool enabled) =>
+      _change((settings) => settings.copyWith(confirmOnQuit: enabled));
 }

@@ -118,8 +118,11 @@ class DocumentWorkspace extends Observable {
     return true;
   }
 
-  Future<bool> canQuit(UserPrompts prompts) async {
+  /// With [keepDrafts], unsaved documents are left to the saved session instead
+  /// of being asked about.
+  Future<bool> canQuit(UserPrompts prompts, {bool keepDrafts = false}) async {
     _discardOnQuit = {};
+    if (keepDrafts) return true;
     final discarded = <Document>{};
     final documents = List<Document>.of(_documents);
     final approved = <Document, int>{};

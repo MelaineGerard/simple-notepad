@@ -13,7 +13,7 @@ class DialogUserPrompts implements UserPrompts {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text('Save changes to ${document.name}?'),
+        title: Text('Save changes to “${document.name}”?'),
         content: const Text('Unsaved changes will be lost if you discard them.'),
         actions: [
           TextButton(autofocus: true, onPressed: () => Navigator.pop(context, UnsavedChoice.cancel), child: const Text('Cancel')),

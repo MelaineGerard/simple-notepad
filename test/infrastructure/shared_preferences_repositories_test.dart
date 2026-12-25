@@ -29,6 +29,12 @@ void main() {
     expect((await openSettings()).current.restoreSession, isFalse);
   });
 
+  test('quit confirmation is on by default and its opt-out persists', () async {
+    expect((await openSettings()).current.confirmOnQuit, isTrue);
+    await (await openSettings()).changeConfirmOnQuit(false);
+    expect((await openSettings()).current.confirmOnQuit, isFalse);
+  });
+
   test('unknown saved font falls back without resetting existing settings', () async {
     SharedPreferences.setMockInitialValues({
       'editorFont': 'removed-font',

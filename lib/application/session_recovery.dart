@@ -35,6 +35,11 @@ class SessionRecovery {
 
   bool get _enabled => _settings.current.restoreSession;
 
+  /// Whether quitting may skip the unsaved-changes question: the user opted
+  /// out of it and the drafts will really be there on the next start.
+  bool get keepsDraftsOnQuit =>
+      !_settings.current.confirmOnQuit && _enabled && !_paused;
+
   /// Completes once the workspace is ready for editing. Never throws:
   /// problems are reported through [onMessage].
   Future<void> start({required void Function(String message) onMessage}) async {
