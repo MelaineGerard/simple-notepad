@@ -196,7 +196,7 @@ class _AppLayoutState extends State<AppLayout> {
     showAboutDialog(
       context: context,
       applicationName: 'Simple Notepad',
-      applicationVersion: '0.3.0',
+      applicationVersion: '0.3.1',
       applicationLegalese: '© 2026 - Melaine Gérard',
       applicationIcon: const Icon(Icons.note),
     );

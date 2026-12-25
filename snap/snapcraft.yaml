@@ -1,5 +1,5 @@
 name: simple-notepad
-version: 0.3.0
+version: 0.3.1
 summary: A simple, lightweight notepad — like Windows Notepad, but for Linux.
 description: |
   Simple Notepad is a lightweight plain text editor for Linux built with Yaru.
