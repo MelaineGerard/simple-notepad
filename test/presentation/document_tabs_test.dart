@@ -16,7 +16,7 @@ void main() {
     expect(workspace.documents.length, 2);
     await tester.enterText(find.byType(TextField), 'second draft');
     await shortcut(tester, LogicalKeyboardKey.keyW, control: true);
-    expect(find.text('Save changes to Untitled?'), findsOneWidget);
+    expect(find.text('Save changes to “second draft”?'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(workspace.documents.length, 2);
@@ -36,7 +36,8 @@ void main() {
     final harness = EditorHarness();
     await harness.pump(tester);
     await tester.enterText(find.byType(TextField), 'draft');
-    await tester.tap(find.byTooltip('Close Untitled'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Close draft'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
@@ -72,7 +73,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'keep this');
     harness.window.closeHandler!();
     await tester.pumpAndSettle();
-    expect(find.text('Save changes to Untitled?'), findsOneWidget);
+    expect(find.text('Save changes to “keep this”?'), findsOneWidget);
     expect(harness.window.destroyed, isFalse);
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();

@@ -60,6 +60,17 @@ class EditorSettingsDialog extends StatelessWidget {
                 onChanged: settings.changeRestoreSession,
               ),
               const SizedBox(height: 16),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Ask to save before quitting'),
+                subtitle: Text(settings.current.restoreSession
+                    ? 'When off, unsaved drafts are kept for the next session'
+                    : 'Always on when the previous session is not restored'),
+                // Without session restore, skipping the question would lose drafts.
+                value: settings.current.confirmOnQuit || !settings.current.restoreSession,
+                onChanged: settings.current.restoreSession ? settings.changeConfirmOnQuit : null,
+              ),
+              const SizedBox(height: 16),
               Text('Font size: ${settings.current.fontSize.round()}'),
               Slider(
                 value: settings.current.fontSize,

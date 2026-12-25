@@ -1,8 +1,14 @@
+import 'package:characters/characters.dart';
 import 'package:simple_notepad/domain/document_selection.dart';
 import 'package:simple_notepad/domain/observable.dart';
 import 'package:simple_notepad/domain/text_encoding.dart';
 
 class Document extends Observable {
+  static const _maxTitleLength = 30;
+
+  /// Bounded so that naming a tab never copies a huge line.
+  static final _firstWords = RegExp(r'\S[^\r\n]{0,500}', unicode: true);
+
   static int _nextId = 0;
   final int id = _nextId++;
   String? _path;
@@ -19,7 +25,18 @@ class Document extends Observable {
         _savedText = text, _savedEncoding = encoding;
 
   String? get path => _path;
-  String get name => _path == null ? 'Untitled' : _path!.split(RegExp(r'[/\\]')).last;
+
+  /// The file name or, for a document without a file, its first words.
+  String get name => _path == null ? _titleFromText() : _path!.split(RegExp(r'[/\\]')).last;
+
+  String _titleFromText() {
+    final line = _firstWords.stringMatch(_text)?.trimRight().replaceAll(RegExp(r'\s+'), ' ');
+    if (line == null) return 'Untitled';
+    final characters = line.characters;
+    if (characters.length <= _maxTitleLength) return line;
+    return '${characters.take(_maxTitleLength).toString().trimRight()}…';
+  }
+
   String get text => _text;
   DocumentSelection get selection => _selection;
   TextEncoding get encoding => _encoding;

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- “Ask to save before quitting” setting. When turned off, quitting no longer prompts and unsaved drafts are kept for the next session (#66).
+- Tabs without a file are named after the first words of their text instead of “Untitled” (#66).
+
 ## 0.3.1 — 2026-12-25
 
 ### Fixed

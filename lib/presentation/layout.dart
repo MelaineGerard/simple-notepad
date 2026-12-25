@@ -241,7 +241,8 @@ class _AppLayoutState extends State<AppLayout> {
           _setClosing(true);
           _activeEditor.focusNode.unfocus();
           try {
-            if (await workspace.canQuit(prompts)) {
+            final keepDrafts = widget.recovery?.keepsDraftsOnQuit ?? false;
+            if (await workspace.canQuit(prompts, keepDrafts: keepDrafts)) {
               await widget.recovery?.flushForQuit();
               await widget.window.destroy();
             }

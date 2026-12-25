@@ -239,6 +239,24 @@ void main() {
     workspace.dispose();
   });
 
+  test('quitting with kept drafts never asks and forgets earlier discards', () async {
+    final files = MemoryStore()..files['/saved.txt'] = TextEncoding.utf8.encode('original');
+    final workspace = files.workspace();
+    workspace.active.text = 'untitled draft';
+    (await workspace.openPath('/saved.txt')).text = 'edited file';
+    // A quit that was approved but could not complete.
+    expect(await workspace.canQuit(ScriptedPrompts.answering(UnsavedChoice.discard)), isTrue);
+    expect(await workspace.canQuit(
+      ScriptedPrompts(onUnsaved: (_) => fail('must not ask')), keepDrafts: true), isTrue);
+    final restored = files.workspace();
+    await restored.restoreSession(workspace.exportSession(quitting: true));
+    expect(restored.documents.map((document) => document.text), ['untitled draft', 'edited file']);
+    expect(restored.documents.every((document) => document.isDirty), isTrue);
+    expect(TextEncoding.utf8.decode(files.files['/saved.txt']!), 'original');
+    restored.dispose();
+    workspace.dispose();
+  });
+
   test('unsupported session formats leave the current document intact', () async {
     final workspace = MemoryStore().workspace();
     final original = workspace.active;

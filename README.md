@@ -14,6 +14,8 @@ A clean, lightweight plain text editor for Linux — like Notepad, but for Linux
 - Find and replace in the active tab, including match-case and replace-all
 - Basic syntax highlighting for Python, JavaScript/TypeScript, JSON, YAML, Markdown and Dart (disable in Settings)
 - Restore tabs, active document and cursor positions on startup, including recoverable unsaved drafts
+- Optionally quit without being asked to save: unsaved drafts come back on the next start
+- Tabs without a file are named after their first words
 - Print the current document
 - Dark mode toggle (persisted between sessions)
 - Live word, character and line counts
@@ -37,6 +39,11 @@ Unrestorable recovery data is backed up separately before any replacement. If th
 backup fails, recovery saving pauses and leaves the original data untouched.
 Disabling recovery clears the stored session and its backups. Undo history is session-local and
 starts fresh after restarting the app.
+
+Turn off "Ask to save before quitting" in Settings to quit without a prompt and
+find every unsaved draft on the next start. Nothing is written to your files.
+Closing a tab still asks. Quitting also still asks when session recovery is
+disabled or paused, because the drafts would be lost.
 
 ## Keyboard shortcuts
 

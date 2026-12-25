@@ -12,6 +12,7 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
       editorFont: EditorFont.values.asNameMap()[preferences.getString('editorFont')],
       syntaxHighlighting: preferences.getBool('syntaxHighlighting'),
       restoreSession: preferences.getBool('restoreSession'),
+      confirmOnQuit: preferences.getBool('confirmOnQuit'),
     );
   }
 
@@ -23,5 +24,6 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
     await preferences.setString('editorFont', settings.editorFont.name);
     await preferences.setBool('syntaxHighlighting', settings.syntaxHighlighting);
     await preferences.setBool('restoreSession', settings.restoreSession);
+    await preferences.setBool('confirmOnQuit', settings.confirmOnQuit);
   }
 }
