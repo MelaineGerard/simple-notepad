@@ -4,6 +4,7 @@
 
 ### Fixed
 - The document no longer jumps to the middle of the editor when it loses focus, for example when a dialog opens.
+- The application no longer crashes at random while closing.
 
 ### Internal
 - Reorganized the code into a hexagonal architecture: a pure Dart domain, use cases behind ports, plugin adapters and the Flutter interface. Saved settings and sessions keep their format. See the README.
