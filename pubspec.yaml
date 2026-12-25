@@ -9,6 +9,7 @@ environment:
   flutter: '>=3.50.0'
 
 dependencies:
+  characters: ^1.4.0
   file_picker: ^13.6.3
   flutter:
     sdk: flutter

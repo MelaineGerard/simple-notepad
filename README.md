@@ -128,9 +128,36 @@ flutter build linux --release
 | PDF / Print | [pdf](https://pub.dev/packages/pdf) + [printing](https://pub.dev/packages/printing) |
 | Packaging | Snapcraft, `.deb`, `.rpm`, AppImage |
 
+## Architecture
+
+The code follows a hexagonal (ports and adapters) architecture. Dependencies
+point towards the domain:
+
+| Directory | Contains | May depend on |
+|---|---|---|
+| `lib/domain` | Documents, encodings, search, syntax tokens, settings values | Pure Dart only |
+| `lib/application` | Use cases (tabs, saving, quitting, session recovery, settings) and `ports/`, the interfaces they need | `domain` |
+| `lib/infrastructure` | Adapters implementing the ports with plugins or `dart:io` | `domain`, `application/ports` |
+| `lib/presentation` | Flutter/Yaru interface | `domain`, `application` |
+| `lib/main.dart` | Composition root connecting ports to adapters | Everything |
+
+To replace a technology, write a new adapter for its port and swap it in `main.dart`:
+
+| Port | Current adapter |
+|---|---|
+| `DocumentStorage` | `LocalDocumentStorage` (`dart:io`) |
+| `DocumentPicker` | `FilePickerDocumentPicker` (`file_picker`) |
+| `DocumentPrinter` | `PdfDocumentPrinter` (`pdf` + `printing`) |
+| `SessionRepository` | `SharedPreferencesSessionRepository` |
+| `SettingsRepository` | `SharedPreferencesSettingsRepository` |
+| `AppWindow` | `WindowManagerAppWindow` (`window_manager`) |
+| `UserPrompts` | `DialogUserPrompts` (Flutter dialogs, in `presentation`) |
+
+`test/architecture_test.dart` fails when a layer imports something it should not.
+
 ## Contributing
 
-Pull requests are welcome. The project follows standard Flutter conventions — run `flutter analyze` before submitting.
+Pull requests are welcome. The project follows standard Flutter conventions — run `flutter analyze` and `flutter test` before submitting.
 
 ## License
 
