@@ -21,9 +21,13 @@ class LocalDocumentStore implements DocumentStore {
   Future<String?> pickSavePath(String name, Uint8List bytes) async {
     // file_picker 13 saveFile writes the destination immediately. Selecting a
     // directory instead lets us confirm overwrite and replace files atomically.
-    final directory = await FilePicker.getDirectoryPath(dialogTitle: 'Choose a folder for $name');
+    final directory = await FilePicker.pickDirectory(dialogTitle: 'Choose a folder for $name');
     if (directory == null) return null;
-    return '$directory${Platform.pathSeparator}$name';
+    // A directory URI may end with a slash; doubling it would defeat the
+    // path comparison that detects already-open files.
+    final folder = directory.toFilePath();
+    final separator = folder.endsWith(Platform.pathSeparator) ? '' : Platform.pathSeparator;
+    return '$folder$separator$name';
   }
 
   @override

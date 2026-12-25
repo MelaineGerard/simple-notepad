@@ -1,9 +1,39 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:simple_notepad/service/document_store.dart';
 
+class DirectoryPicker extends FilePickerPlatform {
+  final String? directory;
+  DirectoryPicker(this.directory);
+
+  @override
+  Future<String?> getDirectoryPath({
+    String? dialogTitle,
+    String? initialDirectory,
+    AndroidOptions androidOptions = const AndroidOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async => directory;
+}
+
 void main() {
+  test('save path joins the picked folder and name with a single separator', () async {
+    final original = FilePickerPlatform.instance;
+    addTearDown(() => FilePickerPlatform.instance = original);
+    final store = LocalDocumentStore();
+    Future<String?> pick(String? directory) {
+      FilePickerPlatform.instance = DirectoryPicker(directory);
+      return store.pickSavePath('note.txt', Uint8List(0));
+    }
+    expect(await pick('/home/me/Mes notes é'), '/home/me/Mes notes é/note.txt');
+    expect(await pick('/home/me/'), '/home/me/note.txt');
+    expect(await pick('/'), '/note.txt');
+    expect(await pick(null), isNull);
+  });
+
   test('a failed staged write preserves the old file and removes temporary data', () async {
     final directory = await Directory.systemTemp.createTemp('notepad-test-');
     try {

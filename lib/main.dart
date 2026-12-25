@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_notepad/utils/config.dart';
 import 'package:simple_notepad/views/layout.dart';
 import 'package:yaru/yaru.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_notepad/service/text_encoding.dart';
 import 'package:simple_notepad/utils/editor_text_controller.dart';
 

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_notepad/utils/config.dart';
 import 'package:simple_notepad/utils/theme.dart';
 import 'package:simple_notepad/utils/editor_text_controller.dart';
@@ -103,7 +103,10 @@ class _HomePageState extends State<HomePage> {
           decoration: InputDecoration(
             hintText: 'Write something... ',
             hintStyle: TextStyle(fontSize: applicationTheme.fontSize),
+            // Yaru's outline border centers and shifts the text, so it must be
+            // off in both states or the document jumps when focus is lost.
             focusedBorder: InputBorder.none,
+            enabledBorder: InputBorder.none,
             contentPadding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           ),
           controller: widget.textController,

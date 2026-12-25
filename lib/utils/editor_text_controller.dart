@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_notepad/utils/config.dart';
 import 'package:simple_notepad/utils/syntax_tokens.dart';
 
 class EditorTextController extends TextEditingController {
-  EditorTextController({super.text, String? path}) : _path = path;
+  EditorTextController({super.text, this._path});
 
   VoidCallback? revealSelection;
   String? _path;

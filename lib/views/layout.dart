@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:simple_notepad/model/editor_document.dart';
 import 'package:simple_notepad/service/document_workspace.dart';
